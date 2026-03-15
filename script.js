@@ -1,13 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   const navbar = document.querySelector(".navbar");
-  const nav = navbar.querySelector("nav");
+  const navs = navbar.querySelectorAll("nav"); // select BOTH navs
 
   let lastScroll = 0;
 
-  /* =====================
-     SCROLL BEHAVIOR
-  ===================== */
+  /* SCROLL BEHAVIOR */
 
   window.addEventListener("scroll", () => {
 
@@ -20,9 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (currentScroll > lastScroll) {
-      navbar.classList.add("hide");     // scrolling down
+      navbar.classList.add("hide");
     } else {
-      navbar.classList.remove("hide");  // scrolling up
+      navbar.classList.remove("hide");
     }
 
     if (currentScroll > 40) {
@@ -36,9 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* =====================
-     CREATE HAMBURGER
-  ===================== */
+  /* CREATE HAMBURGER */
 
   const toggle = document.createElement("button");
   toggle.classList.add("menu-toggle");
@@ -48,21 +44,20 @@ document.addEventListener("DOMContentLoaded", () => {
   navbar.prepend(toggle);
 
 
-  /* =====================
-     MOBILE MENU
-  ===================== */
+  /* MOBILE MENU */
 
   toggle.addEventListener("click", () => {
 
-    nav.classList.toggle("active");
+    navs.forEach(nav => nav.classList.toggle("active")); // toggle BOTH
 
-    /* change icon */
-    if (nav.classList.contains("active")) {
-      toggle.innerHTML = "✕";
-      document.body.style.overflow = "hidden";
-    } else {
+    if (navbar.classList.contains("menu-open")) {
       toggle.innerHTML = "☰";
+      navbar.classList.remove("menu-open");
       document.body.style.overflow = "";
+    } else {
+      toggle.innerHTML = "✕";
+      navbar.classList.add("menu-open");
+      document.body.style.overflow = "hidden";
     }
 
   });
