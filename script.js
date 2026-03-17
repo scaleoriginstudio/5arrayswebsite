@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   const navbar = document.querySelector(".navbar");
-  const navs = navbar.querySelectorAll("nav"); // select BOTH navs
 
   let lastScroll = 0;
 
@@ -41,14 +40,16 @@ document.addEventListener("DOMContentLoaded", () => {
   toggle.setAttribute("aria-label", "Toggle Menu");
   toggle.innerHTML = "☰";
 
-  navbar.prepend(toggle);
+  document.body.appendChild(toggle);
 
 
   /* MOBILE MENU */
 
+  const overlay = navbar.querySelector(".mobile-menu-overlay");
+
   toggle.addEventListener("click", () => {
 
-    navs.forEach(nav => nav.classList.toggle("active")); // toggle BOTH
+    overlay.classList.toggle("active");
 
     if (navbar.classList.contains("menu-open")) {
       toggle.innerHTML = "☰";
